@@ -1,0 +1,26 @@
+{
+  "evidence": "Synthetic color recognition only, not desktop capture",
+  "model": "minicpm-v4.6:1b",
+  "tests": [
+    {
+      "expected": "red",
+      "answer": "Red.",
+      "exact": true,
+      "latency_ms": 2485.31
+    },
+    {
+      "expected": "blue",
+      "answer": "Blue.",
+      "exact": true,
+      "latency_ms": 2149.93
+    },
+    {
+      "expected": "green",
+      "answer": "Green.",
+      "exact": true,
+      "latency_ms": 2134.15
+    }
+  ],
+  "exact_count": 3,
+  "median_ms": 2149.93
+}

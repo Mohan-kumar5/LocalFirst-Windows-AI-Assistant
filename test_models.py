@@ -33,6 +33,7 @@ class TestModels(unittest.TestCase):
     r=m.vision(frame,'describe');self.assertEqual(r.text,'blue rectangle')
     self.assertEqual(calls[0][0],'http://127.0.0.1:11434/api/chat')
     self.assertEqual(calls[0][1]['messages'][-1]['images'],[frame])
+    self.assertIs(calls[0][1]['think'],False)
 if __name__=="__main__":unittest.main()
 
 

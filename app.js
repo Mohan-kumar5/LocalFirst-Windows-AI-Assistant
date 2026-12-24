@@ -107,13 +107,13 @@ async function askScreen(question){
 async function observeOnce(){
  if(!stream||!$("observe").checked||observationBusy||stopped)return;
  const video=$("preview");if(!video.videoWidth)return;
- const generation=visionGeneration;observationBusy=true;
+ const generation=visionGeneration,capturedAt=new Date();observationBusy=true;
  try{const canvas=document.createElement("canvas");const ratio=Math.min(1,960/video.videoWidth);canvas.width=Math.round(video.videoWidth*ratio);canvas.height=Math.round(video.videoHeight*ratio);canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);const frame=canvas.toDataURL("image/jpeg",0.65).split(",")[1];canvas.width=0;canvas.height=0;
- const r=await api("/api/vision",{frame,prompt:"Briefly describe this current live screen frame.",allow_local:true});if(generation===visionGeneration&&stream&&$("observe").checked&&!stopped){$("visionText").textContent=r.text+" · "+r.latency_ms+" ms";if(!r.ok){$("observe").checked=false;if(observationTimer)clearInterval(observationTimer);observationTimer=null}}}
+ const r=await api("/api/vision",{frame,prompt:"Describe the current image in one short sentence.",allow_local:true});if(generation===visionGeneration&&stream&&$("observe").checked&&!stopped){$("visionText").textContent=r.text+" · Captured "+capturedAt.toLocaleTimeString()+" · "+r.latency_ms+" ms";if(!r.ok){$("observe").checked=false;if(observationTimer)clearInterval(observationTimer);observationTimer=null}}}
  catch(e){if(generation===visionGeneration)$("visionText").textContent="Local vision unavailable"}
  finally{if(generation===visionGeneration)observationBusy=false}
 }
-$("observe").onchange=()=>{if(observationTimer)clearInterval(observationTimer);observationTimer=null;visionGeneration++;observationBusy=false;if($("observe").checked&&stream&&models.vision_available&&!stopped){observeOnce();observationTimer=setInterval(observeOnce,4000)}};
+$("observe").onchange=()=>{if(observationTimer)clearInterval(observationTimer);observationTimer=null;visionGeneration++;observationBusy=false;if($("observe").checked&&stream&&models.vision_available&&!stopped){observeOnce();observationTimer=setInterval(observeOnce,6000)}};
 function populateVoices(){
  if(!window.speechSynthesis)return;tts=window.speechSynthesis.getVoices().filter(v=>v.localService===true);const select=$("voice");select.replaceChildren();for(let i=0;i<tts.length;i++){const o=el("option",tts[i].name+" ("+tts[i].lang+")");o.value=String(i);select.append(o)}
  if(!tts.length)select.append(el("option","No local voice found"));

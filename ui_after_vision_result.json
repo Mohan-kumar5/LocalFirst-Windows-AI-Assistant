@@ -1,0 +1,15 @@
+{
+  "interface_http": "200",
+  "calculator": "437",
+  "retrieval_citations": 1,
+  "unapproved_app_blocked": true,
+  "allowlisted_proposal_denied": true,
+  "models": {
+    "offline": true,
+    "local_configured": true,
+    "vision_configured": true,
+    "gateway_configured": true,
+    "local_available": true,
+    "vision_available": true
+  }
+}

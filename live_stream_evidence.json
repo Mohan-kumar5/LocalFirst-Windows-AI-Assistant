@@ -1,0 +1,13 @@
+{
+  "evidence": "Manual browser UI verification of continuous synthetic canvas MediaStream, no private screen or microphone capture",
+  "runtime": "Ollama 0.40.25",
+  "model": "minicpm-v4.6:1b",
+  "model_size_gb": 1.6,
+  "operator_cloud_disabled": true,
+  "tests": [
+    {"type": "periodic live sample", "frame": "RED, elapsed 3 s", "answer": "The image shows a red rectangle labeled RED under SYNTHETIC LIVE TEST, with elapsed time noted as 3 s.", "latency_ms": 7488.90, "result": "recognized red rectangle and label"},
+    {"type": "periodic live sample", "frame": "BLUE, elapsed 15 s", "answer": "The image shows a blue rectangular block under SYNTHETIC LIVE TEST with elapsed time of 15 seconds.", "latency_ms": 6910.70, "result": "recognized blue rectangle"},
+    {"type": "explicit screen question in chat", "question": "What is visible?", "frame": "RED, elapsed 41 s", "answer": "The image shows a red rectangle under the label SYNTHETIC LIVE TEST. The word RED is next to the rectangle. Below, it indicates Elapsed: 41 s.", "latency_ms": 7493.96, "result": "answered in chat via local vision"}
+  ],
+  "limitations": "Sampled frame inference, not full-motion video reasoning; actual desktop sharing awaits operator selection. Model response is about the captured frame, not necessarily the latest preview frame."
+}

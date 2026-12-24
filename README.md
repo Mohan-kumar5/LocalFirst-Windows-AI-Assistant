@@ -26,13 +26,14 @@ For optional models, setup and reproducible benchmarks, see [REPLICATION.md](REP
 | Explicit approvals | 30/30 mocked approvals; no real app launch benchmark |
 | Free gateway reasoning | Three synthetic questions, 3/3 exact; median 928.90 ms on an existing scoped gateway, which may use remote services |
 | End-to-end local UI API | HTTP 200, calculator 437, citation found, disallowed app rejected, permitted proposal can be denied, one gateway completion 437 in 1301.26 ms |
-| Continuous browser video | Synthetic red-to-blue changing video verified visually in Chrome on Windows, without capturing the desktop |
-| Voice | Local Microsoft David English voice detected; en-IN recognition pack reported downloadable, not yet verified available; no actual microphone/audio recording performed |
+| Continuous browser video | Synthetic red-to-blue changing video verified in Chrome on Windows, without capturing the desktop |
+| Local vision inference | 3/3 synthetic color questions correct, median 2149.93 ms; live demo recognized changing red/blue frames and answered a screen question (6.91-7.49 s larger-frame latency). |
+| Voice | Local Microsoft David English voice detected; en-IN and en-US recognition pack downloads did not install; local input remains pending; no actual microphone/audio recording performed |
 | Automated regression checks | 49 executed, 48 passed, 1 symlink test skipped on Windows because privilege unavailable; JavaScript syntax check passed |
 
-The local vision adapter is implemented but the initial benchmark snapshot was taken before its model weights finished downloading. See [ROADMAP.md](ROADMAP.md) for the next gates. No actual arbitrary desktop control, reliable Tamil speech, wake word, continuous semantic inference, or trained foundation model is claimed. Video preview genuinely streams frames continuously; model inference samples selected frames separately and is limited by the local device.
+Local Ollama 0.40.25 was installed with cloud features disabled, and the 1.6 GB model minicpm-v4.6:1b completed its checksum-verified download. Initial general-frame descriptions exhausted their response budget; requesting the documented no-thinking mode fixed this in the verified demo. Actual desktop sharing still requires operator selection. See [ROADMAP.md](ROADMAP.md) for the next gates. No actual arbitrary desktop control, reliable Tamil speech, wake word, continuous semantic inference, or trained foundation model is claimed. Video preview genuinely streams frames continuously; model inference samples selected frames separately and is limited by the local device.
 
-Raw evidence: [test results](test_results.txt), [offline benchmark](benchmark_local_result.json), [gateway benchmark](gateway_benchmark_result.json), [UI smoke checks](smoke_local_ui_result.json). These are narrow synthetic workloads on one machine, not a comparative ranking or proof of deployment readiness.
+Raw evidence: [test results](test_results.txt), [offline benchmark](benchmark_local_result.json), [gateway benchmark](gateway_benchmark_result.json), [UI smoke checks](smoke_local_ui_result.json), [post-install UI checks](ui_after_vision_result.json), [vision benchmark](vision_benchmark_result.json), [live stream evidence](live_stream_evidence.json). These are narrow synthetic workloads on one machine, not a comparative ranking or proof of deployment readiness.
 
 ## Project structure
 

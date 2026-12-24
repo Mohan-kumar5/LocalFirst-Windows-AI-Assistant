@@ -49,6 +49,6 @@ test_stop_resume (test_server.ServerTests.test_stop_resume) ... ok
 test_ui_html (test_server.ServerTests.test_ui_html) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 1.224s
+Ran 49 tests in 1.117s
 
 OK (skipped=1)
