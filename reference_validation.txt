@@ -1,0 +1,2 @@
+PASS: 45 unique catalog entries, HTTPS source URLs, license notes, purpose and 40-digit revisions.
+Offline format check only; not a source authenticity, license compliance, model or assistant benchmark.

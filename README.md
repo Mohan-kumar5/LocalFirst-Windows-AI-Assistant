@@ -33,3 +33,10 @@ Original implementation and tests will be added as milestones are verified. Plea
 ## License
 
 Original documentation and future original code in this repository are MIT-licensed. The external references retain their own licenses; no upstream source code or model weights are distributed here.
+
+## Reproducibility
+
+Run python validate_references.py from this repository using Python 3.
+The offline checker validates distinct entries, metadata and pinned revision
+format in REFERENCES.md. The saved output is in reference_validation.txt.
+It does not claim that every reference was executed or an assistant was built.
