@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+.venv/
+node_modules/
+models/
+weights/
+private/
+logs/
