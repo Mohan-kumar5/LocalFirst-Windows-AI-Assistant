@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research prototype, please cite the source and exact release."
+title: "LocalFirst Windows AI Assistant"
+authors:
+  - family-names: S
+    given-names: Mohankumar
+version: 0.1.0-alpha
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/Mohan-kumar5/LocalFirst-Windows-AI-Assistant"
+type: software

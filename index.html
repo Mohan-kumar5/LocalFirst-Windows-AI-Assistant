@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="localfirst-token" content="__SESSION_TOKEN__">
+<title>LocalFirst AI</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><div class="orb"></div><div><h1>LocalFirst</h1><p>Private intelligence · Windows research preview</p></div></div><div class="top-controls"><span class="pill" id="status">Starting…</span><button id="stopAll" class="stop">Stop</button><button id="resume" hidden>Resume</button></div></header>
+<section class="toolbar">
+<label>Project <select id="project"></select></label>
+<label>Reasoning <select id="mode"><option value="auto">Auto · local first</option><option value="offline">Offline tools</option><option value="local">Local model</option><option value="gateway">Free gateway (opt-in)</option></select></label>
+<button id="refresh">Refresh</button>
+</section>
+<section id="cloudWarning" class="warning"><label><input type="checkbox" id="remoteConsent"> Send only my typed message through the free gateway, which may use remote AI services.</label> Files, history, live screen and voice recordings are never sent through this route.</section>
+<section class="stage">
+<div class="chat">
+<div class="chat-header"><h2>Conversation</h2><span id="routeInfo">Local tools first</span></div>
+<div id="messages" role="log" aria-live="polite"><article class="welcome"><div class="small-orb"></div><h2>What can I help with?</h2><p>Ask a question, search a project, or choose a model.</p><div class="suggestions"><button data-prompt="/calc 19*23">Calculate</button><button data-prompt="/find GridGuard">Find documents</button><button data-prompt="/web active power filters">Research</button><button data-prompt="/open calculator">Open calculator</button></div></article></div>
+<div id="pending" class="pending" hidden></div>
+<form id="composer">
+<textarea id="prompt" rows="2" maxlength="8000" placeholder="Ask, or type /help. Use /screen to ask about live video." aria-label="Message"></textarea>
+<div class="compose-row"><div class="voice-controls"><button id="listen" type="button" title="On-device speech recognition">🎙 Speak</button><button id="speak" type="button" title="Read latest reply using a local voice">◖ Speak reply</button></div><button id="send" type="submit" class="primary">Send ↗</button></div>
+</form>
+</div>
+<aside>
+<section class="panel">
+<div class="panel-head"><h2>Live screen</h2><span id="liveStatus" class="pill">Off</span></div><video id="preview" autoplay playsinline muted></video><div id="screenEmpty" class="placeholder">Choose a screen or window.<br>Live preview stays on this device.</div>
+<div class="panel-buttons"><button id="share">Share live</button><button id="stopShare" disabled>Stop sharing</button><button id="demoStream">Demo stream</button><button id="askScreen" disabled>Ask screen</button></div>
+<label class="tiny"><input id="observe" type="checkbox" disabled> Analyze live stream using local vision only</label>
+<p id="visionStatus" class="tiny">Requires an installed local vision model; no remote screen fallback.</p><div id="visionText" class="vision-text" aria-live="polite"></div>
+</section>
+<section class="panel settings"><h2>Voice &amp; privacy</h2><label>Recognition language<select id="lang"><option value="en-IN">English (India)</option><option value="ta-IN">Tamil</option><option value="en-US">English (US)</option></select></label><label>Local speech voice<select id="voice"><option value="">Checking local voices…</option></select></label><label class="tiny"><input type="checkbox" id="autoSpeak"> Speak replies automatically (local voice only)</label><p id="voiceStatus" class="tiny">Speech uses on-device services only. Mic needs permission.</p><button id="installVoicePack" type="button" hidden>Install local recognition language pack</button><p class="tiny">No background capture. No account password required. Tools require approval for changes.</p></section>
+<section class="panel audit"><h2>Activity</h2><div id="audit">No requests yet.</div></section>
+</aside>
+</section><footer>Research prototype · no paid fallback · no hidden screen or microphone recording</footer>
+</main><script src="/app.js"></script>
+</body></html>
+
+

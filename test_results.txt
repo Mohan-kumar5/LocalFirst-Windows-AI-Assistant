@@ -1,0 +1,54 @@
+test_app_allowlist (test_core.CoreTests.test_app_allowlist) ... ok
+test_browser_links (test_core.CoreTests.test_browser_links) ... ok
+test_gateway_no_history_or_files (test_core.CoreTests.test_gateway_no_history_or_files) ... ok
+test_gateway_no_implicit_remote (test_core.CoreTests.test_gateway_no_implicit_remote) ... ok
+test_local_rag (test_core.CoreTests.test_local_rag) ... ok
+test_model_output_not_executed (test_core.CoreTests.test_model_output_not_executed) ... ok
+test_no_retrieval_to_remote (test_core.CoreTests.test_no_retrieval_to_remote) ... ok
+test_no_transcript_in_audit (test_core.CoreTests.test_no_transcript_in_audit) ... ok
+test_note_requires_approval (test_core.CoreTests.test_note_requires_approval) ... ok
+test_retrieval_isolated (test_core.CoreTests.test_retrieval_isolated) ... ok
+test_secret_not_sent (test_core.CoreTests.test_secret_not_sent) ... ok
+test_source_url_boundaries (test_core.CoreTests.test_source_url_boundaries) ... ok
+test_stop (test_core.CoreTests.test_stop) ... ok
+test_tamil (test_core.CoreTests.test_tamil) ... ok
+test_vision_consent (test_core.CoreTests.test_vision_consent) ... ok
+test_auto_consent_and_local_tools (test_integration.IntegrationTests.test_auto_consent_and_local_tools) ... ok
+test_cache_invalidation (test_integration.IntegrationTests.test_cache_invalidation) ... ok
+test_demo_no_overwrite (test_integration.IntegrationTests.test_demo_no_overwrite) ... ok
+test_gateway_limit_has_no_fallback (test_integration.IntegrationTests.test_gateway_limit_has_no_fallback) ... ok
+test_gateway_rejects_wrong_scope (test_integration.IntegrationTests.test_gateway_rejects_wrong_scope) ... ok
+test_arbitrary_url_denied (test_models.TestModels.test_arbitrary_url_denied) ... ok
+test_cloud_alias_denied (test_models.TestModels.test_cloud_alias_denied) ... ok
+test_gateway_scope_and_payload (test_models.TestModels.test_gateway_scope_and_payload) ... ok
+test_jpeg_validation (test_models.TestModels.test_jpeg_validation) ... ok
+test_local_only_vision_payload (test_models.TestModels.test_local_only_vision_payload) ... ok
+test_no_remote_default (test_models.TestModels.test_no_remote_default) ... ok
+test_no_remote_file_context (test_models.TestModels.test_no_remote_file_context) ... ok
+test_offline_opt_in (test_models.TestModels.test_offline_opt_in) ... ok
+test_approval_denied (test_policy.PolicyTests.test_approval_denied) ... ok
+test_approval_exact_and_once (test_policy.PolicyTests.test_approval_exact_and_once) ... ok
+test_binary_and_filetype (test_policy.PolicyTests.test_binary_and_filetype) ... ok
+test_calculator (test_policy.PolicyTests.test_calculator) ... ok
+test_expiry (test_policy.PolicyTests.test_expiry) ... ok
+test_no_code_eval (test_policy.PolicyTests.test_no_code_eval) ... ok
+test_path (test_policy.PolicyTests.test_path) ... ok
+test_secret_content (test_policy.PolicyTests.test_secret_content) ... ok
+test_size_limit (test_policy.PolicyTests.test_size_limit) ... ok
+test_stop_revokes (test_policy.PolicyTests.test_stop_revokes) ... ok
+test_symlink (test_policy.PolicyTests.test_symlink) ... skipped 'Symlink privilege unavailable'
+test_traversal (test_policy.PolicyTests.test_traversal) ... ok
+test_write_once (test_policy.PolicyTests.test_write_once) ... ok
+test_api_workflow (test_server.ServerTests.test_api_workflow) ... ok
+test_calc (test_server.ServerTests.test_calc) ... ok
+test_cross_origin_post (test_server.ServerTests.test_cross_origin_post) ... ok
+test_host (test_server.ServerTests.test_host) ... ok
+test_missing_token (test_server.ServerTests.test_missing_token) ... ok
+test_no_arbitrary_file (test_server.ServerTests.test_no_arbitrary_file) ... ok
+test_stop_resume (test_server.ServerTests.test_stop_resume) ... ok
+test_ui_html (test_server.ServerTests.test_ui_html) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 1.224s
+
+OK (skipped=1)

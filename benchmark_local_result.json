@@ -1,0 +1,29 @@
+{
+  "evidence": "Synthetic local tool benchmark, no LLM inference or genuine app launch measured",
+  "python": "3.13.7",
+  "system": "Windows",
+  "logical_cpu_count": 12,
+  "results": {
+    "calculator": {
+      "n": 100,
+      "p50_ms": 0.8932,
+      "p95_ms": 1.2368,
+      "max_ms": 2.0329,
+      "correct": 100
+    },
+    "retrieval_60_synthetic_documents": {
+      "n": 60,
+      "p50_ms": 51.177,
+      "p95_ms": 64.6723,
+      "max_ms": 256.0552,
+      "correct": 60
+    },
+    "mock_approved_action": {
+      "n": 30,
+      "p50_ms": 0.0085,
+      "p95_ms": 0.0233,
+      "max_ms": 0.0244,
+      "correct": 30
+    }
+  }
+}

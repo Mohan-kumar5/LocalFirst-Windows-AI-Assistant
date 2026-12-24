@@ -1,42 +1,50 @@
-# Local-first Windows AI Assistant
+# LocalFirst Windows AI Assistant
 
-An independent research project exploring an affordable, user-controlled personal AI assistant for Windows. The goal is a Skydive-inspired desktop experience that can converse naturally, understand approved documents and screen context, and help with research, engineering and everyday tasks. It is not affiliated with an existing commercial assistant.
+**A reproducible, local-first personal AI research prototype for Windows.** Minimal dark interface, continuous opt-in video, task-aware reasoning, project-scoped retrieval, voice controls, evidence and explicit action approvals.
 
-## Goals
+The long-term goal is a fast, accessible desktop assistant with rich reasoning and computer assistance, especially for students and engineers who cannot afford multiple subscriptions. The project is independent of commercial AI assistants. We compare implementations and measure outcomes rather than claim parity with proprietary frontier models.
 
-- A Windows-first interface with voice and text, including testing Tamil and English speech.
-- Local-first document and screen understanding, with opt-in cloud model use when required.
-- Task-aware model selection with transparent free-tier limits and no automatic paid fallback.
-- Safe tool execution: scoped permissions, user approval for consequential operations, clear activity/evidence, and an emergency stop.
-- Project-oriented memory with separate local workspaces and reproducible engineering workflows.
-- Modular components so models and providers can be replaced without rewriting the entire assistant.
+## Try the research preview
 
-## Current status
+Requirements: Python 3.10 or later, a current browser, Windows for the allowlisted app-launch feature. The core uses the Python standard library. No AI account or API key is needed for the offline tools.
 
-Research and architecture exploration. A separate local collection contains 43 shallow source checkouts and two selected source-only model snapshots (45 total), with upstream URLs, licenses and pinned revisions. These are upstream projects, not our own code; we do not redistribute them here. A separate existing local AI gateway has been configured and tested with free routing for synthetic, non-sensitive requests. An integrated assistant, multimodal pipeline and end-to-end benchmarks are not yet implemented.
+1. Download or clone this repository.
+2. Run `python -X utf8 -B localfirst_server.py --open-browser` from its directory. On Windows, double-click `Start-LocalFirst.cmd`.
+3. Open <http://127.0.0.1:8765/> if the browser does not open automatically. Keep the server running. A public synthetic demo project is created once.
+4. Start with `/calc 19*23`, `/find GridGuard`, or `/help`.
+5. Click **Demo stream** to see an animated synthetic video without sharing your screen; **Share live** uses the browser's display picker. AI vision requires an installed local model. **Ask screen** and **Analyze live stream** are explicitly local-only.
+6. Speech input requires a browser with on-device speech recognition and a supported downloaded language pack. Voice output uses only browser-reported local voices. Microphone and screen permissions remain under your control.
 
-## Planned milestones
+For optional models, setup and reproducible benchmarks, see [REPLICATION.md](REPLICATION.md). For the components and data boundaries, see [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md).
 
-1. Define a small local-first MVP and permission model.
-2. Compare text and vision clients, local inference runtimes and document parsing.
-3. Prototype approved Windows accessibility/browser control with user-visible logs.
-4. Add voice input/output, opt-in capture and project-local memory.
-5. Add a strictly bounded free-model route and a local fallback where hardware allows.
-6. Evaluate real engineering and everyday tasks with repeatable tests, latency, correctness and unintended-action metrics.
+## What has been implemented and measured
 
-See REFERENCES.md for the source catalog. It records research references rather than a bundled installation. Model weights, proprietary credentials, private project documents and upstream code are not included. Any redistribution must follow the applicable upstream license.
+| Capability | Evidence in this alpha |
+|---|---|
+| Offline calculator | 100/100 synthetic answers, p50 0.89 ms |
+| Project retrieval | 60/60 correct top citations across 60 synthetic files, p50 51.18 ms |
+| Explicit approvals | 30/30 mocked approvals; no real app launch benchmark |
+| Free gateway reasoning | Three synthetic questions, 3/3 exact; median 928.90 ms on an existing scoped gateway, which may use remote services |
+| End-to-end local UI API | HTTP 200, calculator 437, citation found, disallowed app rejected, permitted proposal can be denied, one gateway completion 437 in 1301.26 ms |
+| Continuous browser video | Synthetic red-to-blue changing video verified visually in Chrome on Windows, without capturing the desktop |
+| Voice | Local Microsoft David English voice detected; en-IN recognition pack reported downloadable, not yet verified available; no actual microphone/audio recording performed |
+| Automated regression checks | 49 executed, 48 passed, 1 symlink test skipped on Windows because privilege unavailable; JavaScript syntax check passed |
 
-## Contributions
+The local vision adapter is implemented but the initial benchmark snapshot was taken before its model weights finished downloading. See [ROADMAP.md](ROADMAP.md) for the next gates. No actual arbitrary desktop control, reliable Tamil speech, wake word, continuous semantic inference, or trained foundation model is claimed. Video preview genuinely streams frames continuously; model inference samples selected frames separately and is limited by the local device.
 
-Original implementation and tests will be added as milestones are verified. Please open discussions about design, reproducibility and safety before proposing external integrations.
+Raw evidence: [test results](test_results.txt), [offline benchmark](benchmark_local_result.json), [gateway benchmark](gateway_benchmark_result.json), [UI smoke checks](smoke_local_ui_result.json). These are narrow synthetic workloads on one machine, not a comparative ranking or proof of deployment readiness.
 
-## License
+## Project structure
 
-Original documentation and future original code in this repository are MIT-licensed. The external references retain their own licenses; no upstream source code or model weights are distributed here.
+- `localfirst_server.py`, `index.html`, `app.js`, `style.css`: loopback UI and API.
+- `localfirst_core.py`: typed tool orchestration, consent-aware routing, activity and emergency stop.
+- `localfirst_policy.py`, `localfirst_workspace.py`: bounded workspace reads, cache, citation and approval gates.
+- `localfirst_models.py`: local inference and a specifically scoped optional free gateway.
+- `localfirst_web.py`: explicit public documentation reads and safe browser search links.
+- `test_*.py`, `benchmark_*.py`: independent, repeatable test cases and measured evidence.
 
-## Reproducibility
+## Research, contributions and licensing
 
-Run python validate_references.py from this repository using Python 3.
-The offline checker validates distinct entries, metadata and pinned revision
-format in REFERENCES.md. The saved output is in reference_validation.txt.
-It does not claim that every reference was executed or an assistant was built.
+The [45 upstream source references](REFERENCES.md) are pinned separately; their source or model weights are not redistributed here. [Research directions](RESEARCH_REFERENCES.md) explain which ideas inform each module. Original implementation and documentation are MIT-licensed. Individual upstream components and models retain their own terms.
+
+We welcome reproducibility reports, accessibility testing, safety regressions, performance measurements, and implementation reviews. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sharing screenshots or logs. This is an early research preview, not a secure enterprise sandbox; do not use sensitive inputs until you evaluate the threat model.

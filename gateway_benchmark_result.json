@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "evidence": "Synthetic prompts to existing loopback free-only route; not local-model inference and not a frontier model comparison.",
+  "tests": [
+    {
+      "task": "Return only the integer result of 19 multiplied by 23.",
+      "expected": "437",
+      "exact": true,
+      "latency_ms": 861.89,
+      "completion_tokens": 61,
+      "route": "maus-free"
+    },
+    {
+      "task": "What is the next integer in the sequence 2, 4, 8, 16? Answer with only the integer.",
+      "expected": "32",
+      "exact": true,
+      "latency_ms": 993.93,
+      "completion_tokens": 70,
+      "route": "maus-free"
+    },
+    {
+      "task": "All Lumes are Veks. All Veks are Zans. Are all Lumes Zans? Respond only YES or NO.",
+      "expected": "YES",
+      "exact": true,
+      "latency_ms": 928.9,
+      "completion_tokens": 54,
+      "route": "maus-free"
+    }
+  ],
+  "exact_count": 3,
+  "latency_median_ms": 928.9
+}
