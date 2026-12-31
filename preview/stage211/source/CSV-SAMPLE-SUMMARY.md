@@ -1,0 +1,5 @@
+# Stage159: selected engineering CSV statistics
+
+In Tools select CSV sample summary & RMS, edit the relative project filename and exact numeric column, and send. Example: /csv-summary {"file":"samples.csv","column":"voltage"}
+
+Read-only local tool even if a model route is selected. Explicit selected column values must be bounded numeric decimals, rectangular CSV with unique headers, 1–2,000 rows, 64 KiB maximum UTF-8 file. It returns minimum/maximum/mean/median/peak-to-peak/absolute peak and equal-weight discrete sample RMS (including DC), plus raw byte SHA-256. Reuses descriptor identity/path/link guards and independently rereads exact file before returning. No arbitrary file paths, external models, formula evaluation, topology/units/time assumptions or THD. Values are sample statistics only, not physical measurement proof, continuous-time RMS or safety ratings. RMS is marked approximate when irrational. Stop/permission change or changed file refuses results. Native Windows race behavior not verified in this stage.

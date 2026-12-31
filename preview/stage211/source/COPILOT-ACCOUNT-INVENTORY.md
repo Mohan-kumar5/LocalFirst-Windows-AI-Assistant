@@ -1,0 +1,13 @@
+# Stage178 — exact saved-account / session selection review (synthetic only)
+
+Reviewed official Microsoft Copilot SDK repository, fixed revision 0eca029279ab39eaac6c2d8bc77f899a1cc04f1e (MIT; experimental APIs):
+- https://github.com/microsoft/copilot-sdk/blob/0eca029279ab39eaac6c2d8bc77f899a1cc04f1e/docs/auth/authenticate.md#managing-shared-accounts
+- https://github.com/microsoft/copilot-sdk/blob/0eca029279ab39eaac6c2d8bc77f899a1cc04f1e/python/copilot/_generated/rpc.py (AccountKind near line 297, AccountHealth/Account near 46794, client list near 59019 and session get/setActive near 62865)
+- https://github.com/microsoft/copilot-sdk/blob/0eca029279ab39eaac6c2d8bc77f899a1cc04f1e/python/copilot/rpc.py (public re-export)
+- https://github.com/microsoft/copilot-sdk/blob/0eca029279ab39eaac6c2d8bc77f899a1cc04f1e/python/pyproject.toml (MIT; publishing injects the release version).
+
+The credential-free saved-account list and already selected session account are distinct. The generic legacy status is not evidence of a selected account-ID match. An eligible saved account can be selected by explicit accountId using the session API, but availability is advisory; list/authentication do not prove inference entitlement or quota. Account listing excludes external credentials; a session's active account may be absent from it. Session logout does not choose a fallback. No SDK calls are implemented by this fixture.
+
+Hover's existing authenticated isolated review accepts an optional trusted synthetic one-to-one profile-to-account-ID binding. The dummy peer returns an envelope of saved entries and the separately reported active entry, using bounded fields from the reviewed schema. Only a matching saved and active opaque ID with matching github.com identity and available inference-kind metadata gives the sanitized selected_reported result. This is a local contract test, not authentication. Unknown non-null credential sources are refused for the narrow fixture rather than guessed. Unavailable, identity-only, absent/mismatched selection, duplicate IDs, unexpected fields, oversized output and wrong host fail or report exact non-ready states. Unbound slot does not start a peer. The renderer sees only slot number and redacted state, not IDs, login, host, raw status or credential data. No auto-select, default account, quota query, logout, or inference.
+
+Existing official CLI/native plan remains gated; actual native SDK version, host containment, account discovery/selection and explicit owner consent must be verified separately. No real entitlement, provider calls, account credentials, Windows execution or installs tested.

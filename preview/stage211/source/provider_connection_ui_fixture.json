@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kind": "real-provider-readiness",
+  "stopped": false,
+  "provider_requests": 0,
+  "authorization_enabled": false,
+  "active": null,
+  "providers": [
+    {
+      "provider": "claude",
+      "method": "native-api-key",
+      "method_label": "Official Claude Console API key",
+      "destination": "https://api.anthropic.com",
+      "eligibility": "Eligible user-owned Console developer key, scoped to one workspace; consumer plans do not automatically grant API access. A saved key is not a verified identity, model entitlement or billing status.",
+      "preferences_only": true,
+      "preferred_slot": 1,
+      "active_slot": null,
+      "active_model": null,
+      "candidate_models": [
+        "claude-fable-5-2",
+        "claude-haiku-5-5",
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "models_verified": false,
+      "gates": [
+        {
+          "id": "native-storage",
+          "state": "not-verified"
+        },
+        {
+          "id": "protected-user-authorization",
+          "state": "not-enabled"
+        },
+        {
+          "id": "live-credential-verification",
+          "state": "not-verified"
+        },
+        {
+          "id": "eligible-models",
+          "state": "not-verified"
+        },
+        {
+          "id": "manual-active-route",
+          "state": "not-enabled"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 1,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 2,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 3,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 4,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 5,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        }
+      ],
+      "can_connect": false,
+      "can_select": false,
+      "can_signout": false,
+      "cost": "API/eligible account usage limits and possible charges apply. No free or unlimited allowance is guaranteed."
+    },
+    {
+      "provider": "gpt",
+      "method": "siwc",
+      "method_label": "Sign in with ChatGPT (official browser consent)",
+      "destination": "https://auth.openai.com",
+      "eligibility": "Eligible SIWC plan and user approval; no password, cookies, imported chat history or API key.",
+      "preferences_only": true,
+      "preferred_slot": 1,
+      "active_slot": null,
+      "active_model": null,
+      "candidate_models": [],
+      "models_verified": false,
+      "gates": [
+        {
+          "id": "native-storage",
+          "state": "not-verified"
+        },
+        {
+          "id": "signed-identity-and-crypto",
+          "state": "not-verified"
+        },
+        {
+          "id": "protected-user-authorization",
+          "state": "not-enabled"
+        },
+        {
+          "id": "live-credential-verification",
+          "state": "not-verified"
+        },
+        {
+          "id": "eligible-models",
+          "state": "not-verified"
+        },
+        {
+          "id": "manual-active-route",
+          "state": "not-enabled"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 1,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 2,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 3,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 4,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 5,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        }
+      ],
+      "can_connect": false,
+      "can_select": false,
+      "can_signout": false,
+      "cost": "API/eligible account usage limits and possible charges apply. No free or unlimited allowance is guaranteed."
+    },
+    {
+      "provider": "gemini",
+      "method": "native-api-key",
+      "method_label": "Official Gemini AI Studio / Cloud API key",
+      "destination": "https://generativelanguage.googleapis.com",
+      "eligibility": "Eligible AI Studio/Cloud project key; consumer Gemini plans do not automatically grant API access.",
+      "preferences_only": true,
+      "preferred_slot": 1,
+      "active_slot": null,
+      "active_model": null,
+      "candidate_models": [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-helium"
+      ],
+      "models_verified": false,
+      "gates": [
+        {
+          "id": "native-storage",
+          "state": "not-verified"
+        },
+        {
+          "id": "protected-user-authorization",
+          "state": "not-enabled"
+        },
+        {
+          "id": "live-credential-verification",
+          "state": "not-verified"
+        },
+        {
+          "id": "eligible-models",
+          "state": "not-verified"
+        },
+        {
+          "id": "manual-active-route",
+          "state": "not-enabled"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 1,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 2,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 3,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 4,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        },
+        {
+          "slot": 5,
+          "state": "empty",
+          "identity": null,
+          "connected": false
+        }
+      ],
+      "can_connect": false,
+      "can_select": false,
+      "can_signout": false,
+      "cost": "API/eligible account usage limits and possible charges apply. No free or unlimited allowance is guaranteed."
+    }
+  ]
+}

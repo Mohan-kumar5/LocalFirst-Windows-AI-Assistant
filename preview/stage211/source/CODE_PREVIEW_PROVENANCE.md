@@ -1,0 +1,10 @@
+# Code preview provenance — original Hover implementation
+
+Reference pinned to **Aider v0.86.0**, official code and license checked 27 December 2026:
+- [editblock_coder.py (v0.86.0)](https://github.com/Aider-AI/aider/blob/v0.86.0/aider/coders/editblock_coder.py): the search/replace block concept and exact-line matching approach.
+- [Aider v0.86.0 LICENSE.txt](https://github.com/Aider-AI/aider/blob/v0.86.0/LICENSE.txt): **Apache License, Version 2.0 (January 2004)**, [official text](https://www.apache.org/licenses/LICENSE-2.0).
+- [Aider edit formats documentation](https://aider.chat/docs/more/edit-formats.html): describes the diff-style SEARCH/REPLACE format.
+
+Hover implements a separate, deliberately narrower read-only design. No upstream source lines, scripts, Aider installation, models or third-party package code are bundled. The original Stage82 implementation stays under the existing Hover project's MIT license; the upstream reference remains Apache-2.0. Unlike Aider's broader editing implementation, Stage82 accepts only one unique full-line exact match, explicitly refuses ambiguous and missing matches and whitespace/fuzzy correction, and never applies an edit. The candidate and unified-style preview are calculated in RAM using Python standard library; no shell, subprocess, model or network calls occur in the feature. The existing authenticated LocalServer handles the explicit local chat command.
+
+Scope is the selected existing workspace file only (.py, .m, .v, .sv already allowed by project policy), bounded UTF-8 source, LF or CRLF, optional BOM preserved. Snapshot metadata is session-only, project/file/identity/digest-bound, expires after ten minutes, and is revoked by documents-plugin disable or global Stop. POSIX reads anchor each path component to a directory descriptor with no-follow flags. Windows fallback validates pre/post path chain and descriptor identity, reparse-point and hardlink checks; actual Windows race behavior remains untested. No write/apply endpoint, no new permission, no autonomous code changes.

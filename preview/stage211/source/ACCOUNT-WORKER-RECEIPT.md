@@ -1,0 +1,9 @@
+# Stage177: terminal account receipt after native worker cleanup
+
+The Stage176 full cloud run once failed the existing Claude duplicate/replace fixture with selected-slot prepare unexpectedly refused, then passed both individual and full rechecks. Its cause was not directly observed in that run. A controlled authenticated local synthetic dialog-return barrier independently reproduced a real matching race: the selected slot had saved, status already said saved, but the worker was still alive, so prepare for another slot was correctly refused.
+
+The shared Claude/Gemini developer-key bridge now holds the state at committing throughout the dialog's return and controller cleanup. It publishes saved/removed/failed/cancelled only after the controller closes and the same generation's references are cleared, and clears only its own worker after its final authorized state mutation. It still refuses another prepare before cleanup. No provider, slot, plan/cost, key, protected storage, session invalidation or usage checks were relaxed. A cancellation during commit warns that already completed storage cannot be undone; inspect the existing protected status before trying again.
+
+The UI allows status checking and polling while committing; it does not claim success or activate an account. The repeated workflow uses disposable synthetic records, not actual keys.
+
+Evidence: five deterministic held-dialog probes each on Stage176 and Stage177; baseline all showed saved/prepare-refused while held; fixed all showed committing/prepare-refused while held, then saved/prepare-prepared after release. Twelve ordinary duplicate/replace repetitions on each stage all passed, so ordinary timing alone did not reproduce the earlier intermittent failure. Targeted Claude/Gemini/hub regression also passed. Native Windows/dialog runtime, actual provider, real authorization and model access remain unverified.

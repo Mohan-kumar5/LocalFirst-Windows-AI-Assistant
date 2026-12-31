@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "scope": "Server-session preferences only; no connected external accounts",
+  "preferences": [
+    "claude",
+    "gpt",
+    "gemini",
+    "seyvi",
+    "free-gateway"
+  ],
+  "providers": [
+    {
+      "id": "claude",
+      "label": "Claude / Anthropic",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        },
+        {
+          "slot": 2,
+          "state": "unconnected"
+        },
+        {
+          "slot": 3,
+          "state": "unconnected"
+        },
+        {
+          "slot": 4,
+          "state": "unconnected"
+        },
+        {
+          "slot": 5,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "gpt",
+      "label": "GPT / OpenAI",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        },
+        {
+          "slot": 2,
+          "state": "unconnected"
+        },
+        {
+          "slot": 3,
+          "state": "unconnected"
+        },
+        {
+          "slot": 4,
+          "state": "unconnected"
+        },
+        {
+          "slot": 5,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini / Google",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        },
+        {
+          "slot": 2,
+          "state": "unconnected"
+        },
+        {
+          "slot": 3,
+          "state": "unconnected"
+        },
+        {
+          "slot": 4,
+          "state": "unconnected"
+        },
+        {
+          "slot": 5,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "groq",
+      "label": "Groq",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "kimi",
+      "label": "Kimi / Moonshot",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        },
+        {
+          "slot": 2,
+          "state": "unconnected"
+        },
+        {
+          "slot": 3,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    },
+    {
+      "id": "copilot",
+      "label": "GitHub Copilot",
+      "slots": [
+        {
+          "slot": 1,
+          "state": "unconnected"
+        },
+        {
+          "slot": 2,
+          "state": "unconnected"
+        },
+        {
+          "slot": 3,
+          "state": "unconnected"
+        }
+      ],
+      "selected_slot": 1,
+      "state": "unconnected"
+    }
+  ],
+  "agents": [
+    {
+      "id": "claude",
+      "label": "Claude / Anthropic",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "claude",
+      "enabled": false
+    },
+    {
+      "id": "gpt",
+      "label": "GPT / OpenAI",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "gpt",
+      "enabled": false
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini / Google",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "gemini",
+      "enabled": false
+    },
+    {
+      "id": "groq",
+      "label": "Groq",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "groq",
+      "enabled": false
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "openrouter",
+      "enabled": false
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "mistral",
+      "enabled": false
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "deepseek",
+      "enabled": false
+    },
+    {
+      "id": "kimi",
+      "label": "Kimi / Moonshot",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Official account integration pending; no microphone, files or prompts sent.",
+      "provider": "kimi",
+      "enabled": false
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Manual preference only. ACP v1 offline protocol fixture; real CLI, sign-in, free allowance and account isolation unverified. No provider requests.",
+      "provider": "antigravity",
+      "enabled": false
+    },
+    {
+      "id": "copilot",
+      "label": "GitHub Copilot",
+      "kind": "provider",
+      "state": "unconnected",
+      "detail": "Three manual preference slots only. Official Copilot SDK per-session authorization and eligible allowance unverified; no ambient login fallback, tools or provider requests.",
+      "provider": "copilot",
+      "enabled": false
+    },
+    {
+      "id": "seyvi",
+      "label": "Hover / Our AI",
+      "kind": "local",
+      "state": "available",
+      "detail": "Local-first tools; installed local model when available. Never sends to gateway.",
+      "enabled": true,
+      "mode": "auto",
+      "template": "",
+      "remote_allowed": false
+    },
+    {
+      "id": "free-gateway",
+      "label": "Authorized free gateway",
+      "kind": "gateway",
+      "state": "configured",
+      "detail": "Existing scoped maus-free route, per-message remote consent; not live provider proof.",
+      "enabled": true,
+      "mode": "gateway",
+      "template": ""
+    },
+    {
+      "id": "calculator",
+      "label": "Calculation",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Local bounded arithmetic",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/calc "
+    },
+    {
+      "id": "find",
+      "label": "Document finder",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Search scoped project files",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/find "
+    },
+    {
+      "id": "reader",
+      "label": "Document reader",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Read a scoped UTF-8 project file",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/read "
+    },
+    {
+      "id": "grounded",
+      "label": "Document Q&A",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Find project evidence; local model if available",
+      "enabled": true,
+      "mode": "auto",
+      "template": "/ask "
+    },
+    {
+      "id": "verify",
+      "label": "Verification",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Read-only checks against exact expectations",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/verify [{\"check\":\"calc\",\"expression\":\"17*23\",\"equals\":391}]"
+    },
+    {
+      "id": "csv",
+      "label": "CSV analyst",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Verify CSV rows and aggregates; edit sample",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/verify [{\"check\":\"csv_rows\",\"file\":\"results.csv\",\"equals\":200}]"
+    },
+    {
+      "id": "source",
+      "label": "Public source reader",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Read supported public documentation URL",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/source "
+    },
+    {
+      "id": "research",
+      "label": "Research handoff",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Prepare public search links, not automated research",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/web "
+    },
+    {
+      "id": "note",
+      "label": "Note drafter",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Propose new project note; approval required",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/note Title | "
+    },
+    {
+      "id": "launch",
+      "label": "App launcher",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Propose allowlisted app launch; approval required",
+      "enabled": true,
+      "mode": "offline",
+      "template": "/open calculator"
+    },
+    {
+      "id": "screen",
+      "label": "Hover screen Q&A",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Local analysis of explicitly shared screen",
+      "enabled": true,
+      "mode": "local",
+      "template": "/screen "
+    },
+    {
+      "id": "show",
+      "label": "Hover visual guidance",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Predict target location in live preview",
+      "enabled": true,
+      "mode": "local",
+      "template": "/show "
+    },
+    {
+      "id": "local-chat",
+      "label": "Local model chat",
+      "kind": "specialist",
+      "state": "available",
+      "detail": "Local installed model text generation",
+      "enabled": true,
+      "mode": "local",
+      "template": ""
+    }
+  ]
+}

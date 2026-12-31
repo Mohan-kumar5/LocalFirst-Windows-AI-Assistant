@@ -1,0 +1,30 @@
+# Stage133: developer-only read-only selected Calculator diagnostic
+This is a concrete native proof tool, not a new user-facing terminal workflow or a completed native test. The installed app, Antigravity/Codex copies and user accounts must remain untouched. Run only in a separately approved, reviewed source copy, and **never while another desktop-control test is running**. No real use was run in this cloud stage.
+
+## Exact commands (existing reviewed Python/Windows dependencies only)
+From the separate extracted source directory, supply its exact absolute path. In PowerShell:
+```powershell
+python -I -B .\hover_calculator_diagnostic.py --source-root "$($PWD.Path)" --verify-source
+```
+This verifies the seven pinned native runtime source files (regular/single-link, exact bytes); it performs no native operations. Also verify the full source manifest supplied with the reviewed archive. This command never reads parent folders, installed app state, account vaults, or arbitrary user files.
+
+Only after specific user authorization for this read-only native test, with an **already-open, non-sensitive Calculator** (prefer ordinary display0), no other competing agent controlling the machine, and existing authorized Python environment:
+```powershell
+python -I -B .\hover_calculator_diagnostic.py --source-root "$($PWD.Path)" --read-only-calculator
+```
+The operator must personally type **I CONSENT TO READ-ONLY CALCULATOR CAPTURE** in an interactive terminal. There is no unattended flag or piped consent. After the notice, manually focus the already-open Calculator within three seconds and leave it unchanged. The tool never opens Calculator, moves the focus, types, clicks, invokes, or uses microphone/model/provider, and never enumerates windows. Switch focus away to stop; Ctrl+C in the terminal also cancels when available. Do not use this command as proof of general desktop control. Do not download/install anything automatically. If dependencies or PMv2 are unavailable, stop. The -I and -B flags are required for native review; the latter disables bytecode writes. Native review refuses existing local bytecode caches and preloaded local runtime modules. Exact runtime hashes and loaded source origins are checked before/after loading. Use a fresh source-only copy if a cache exists; do not delete other people's files. A reviewed copy is still the operator's responsibility; the tool is not a sandbox or external attestation.
+
+## What it actually measures
+1. Explicit startup PMv2 and retained physical-thread context; exact manually selected foreground Calculator HWND/class/identity/geometry held privately, no IDs/coordinates/titles printed. Before any capture, actual read-only UIA preflight checks unique fixed controls and verified Microsoft package/process identity. Arbitrary or changed window refuses.
+2. Stage132 native WGC adapter opens two independently bounded sessions on the same approved HWND with requested border. Each first callback must have integer native timestamp compatible with the expected 100ns QPC contract, after session start, not future, within1s native age and advancing between sessions. No old frame re-stamp. Each session must confirm native control termination before its frame may be published. Compare the two in-memory images after at least40ms native and monotonic separation; unchanged = stable pair, changed = inconclusive (could be fade/motion), not a semantic action. No retries or widening of age.
+3. For a stable pair, use actual read-only UIA inspection with two identical package/control reads and two further independently opened unchanged-frame sessions between/after those reads. Report only whether display0 or display7 was verified and exact semantic controls were consistent. Arbitrary other results refuse, not captured as text.
+4. Redacted JSON only: per-session callback, timestamp integer/range/monotonic checks, relative native age in ms when reasonably bounded, actual elapsed ms, cleanup confirmation, source publication flags; relative pair delta, stable/changed booleans, metadata/semantic read timing, scope failure category, final status. No pixel bytes, screenshots, OCR, hashes, identities, HWND/PID, absolute native stamps, title, coordinates, actual source paths or raw exception strings. Optional report may be redirected by the operator to a new synthetic test file; no automatic file output.
+5. Bounded8s logical workflow, .85s caller wait per fresh session, max6 attempts, no retry. Each frame remains <=1s. Slow native COM calls can block individually; logical deadline/age checks reject their late results, not an atomic OS cancellation guarantee. Any lost focus/identity/geometry/DPI/elapsed scope is latched across threads and cannot resume. Unconfirmed termination is explicitly inconclusive (exit4), no further sessions. Native driver semantics must be verified on the installed pinned dependency; the expected timestamp contract is not inferred solely from package metadata.
+## Result interpretation
+- exit0 verified_source_only = source pins checked, no native test.
+- exit0 verified_readonly = observed stable independent fresh sessions with consistent allowed UIA result, confirmed cleanup; still **no action**.
+- exit2 refused = consent/prerequisite/source/scope/freshness/metadata/semantic proof missing.
+- exit3 inconclusive = image changed between fresh sessions, no semantic read.
+- exit4 interrupted or inconclusive = interrupted or cleanup unconfirmed; no retry until explicitly reviewed. A positive read-only result is prerequisite evidence, not authority to run 0→7. Any actual single action requires separate user authorization.
+## Evidence boundaries
+Stage133 cloud tests exercise the real isolated command path, actual production fresh capture class with injected WGC callbacks, and actual read-only phase functions with deterministic synthetic UIA controls. Native Windows capture timestamp, cleanup, physical DPI, real Calculator selection and UIA remain unverified for this source. No MILES, other agent workspace, installed app, provider or credential access.

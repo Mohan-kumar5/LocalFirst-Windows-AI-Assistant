@@ -1,5 +1,7 @@
 # LocalFirst Windows AI Assistant
 
+> **Latest development snapshot — Hover Stage 211 (31 December 2026):** [source, manifest and reproducible instructions](preview/stage211/PUBLIC-STATUS.md). The complete reviewed 355-file source candidate includes engineering tools, account fixtures, partial-response and scoped native-control safeguards. Independent Linux replay: 1,259 Python tests and 308 simulated UI checks passed. The prior research alpha described below remains available. Stage 211 is not yet a validated production Windows release.
+
 **A reproducible, local-first personal AI research prototype for Windows.** Minimal dark interface, continuous opt-in video, task-aware reasoning, project-scoped retrieval, voice controls, evidence and explicit action approvals.
 
 The long-term goal is a fast, accessible desktop assistant with rich reasoning and computer assistance, especially for students and engineers who cannot afford multiple subscriptions. The project is independent of commercial AI assistants. We compare implementations and measure outcomes rather than claim parity with proprietary frontier models.
